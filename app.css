@@ -606,3 +606,16 @@ body.entering .tl-pane, body.entering .timeline{animation:fromBottom .5s .1s eas
 .modal.rp .row:last-child button{min-width:120px}
 .rp-line{display:grid;grid-template-columns:34px 1fr 34px auto;gap:8px;align-items:center}
 .rp-line input[type=range]{width:100%;margin:0}
+.fontpop{display:flex;flex-direction:column;padding:8px;gap:6px}
+.fontpop .fp-q{width:100%;padding:7px 10px;border-radius:7px;border:1px solid #2c2c35;background:#111116;color:#eee;font:500 12.5px Figtree,sans-serif}
+.fontpop .fp-cats{display:flex;flex-wrap:wrap;gap:4px}
+.fontpop .fp-cats button{padding:3px 8px!important;font:600 11px Figtree,sans-serif!important;border-radius:20px;border:1px solid #2c2c35!important;background:transparent!important;color:#a7a7b2;min-height:0}
+.fontpop .fp-cats button.on{background:#f0c64a!important;color:#16140c;border-color:#f0c64a!important}
+.fontpop .fp-list{flex:1;overflow:auto;min-height:0}
+.fontpop .fp-h{font:700 10px Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6f6f7b;padding:8px 8px 3px}
+.fontpop .fp-none{color:#888;font-size:12px;padding:10px}
+.fontpop .fp-add{border:1px dashed #3a3a45!important;background:transparent!important;color:#d8c27a;font:600 12px Figtree,sans-serif!important;padding:8px!important;border-radius:8px;justify-content:center}
+.fontpop .fp-add small{color:#777;font-weight:500;margin-left:4px}
+.fontpop{overflow:hidden}
+.fontpop .fp-cats button{width:auto;display:inline-block}
+.fontpop .fp-add{display:block;text-align:center}
