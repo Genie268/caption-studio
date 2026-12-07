@@ -711,3 +711,7 @@ body.tool-dragging .mytools.empty::after{content:'Drop here';font:600 11px Figtr
 .tl-menu button{text-align:left;padding:8px 10px;background:none;border:0;border-radius:6px;color:#e6e6ec;font-size:13px;cursor:pointer}
 .tl-menu button:hover:not(:disabled){background:#2a2a33}
 .tl-menu button:disabled{opacity:.35;cursor:default}
+.grid2c{display:grid;grid-template-columns:56px 1fr;gap:6px}
+.brand-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 6px}
+.brand-row label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mu)}
+.brand-row input[type=color]{width:100%;height:30px}
