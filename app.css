@@ -637,3 +637,39 @@ body.entering .tl-pane, body.entering .timeline{animation:fromBottom .5s .1s eas
 .tline > button{height:26px;padding:0!important}
 .tline .mono{text-align:center;color:var(--tx);font-size:12px}
 .cap-acts{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd2)}
+/* your toolbar */
+.mytools{display:flex;gap:2px;align-items:center;min-height:32px;padding:0 2px;border-radius:8px;transition:background .15s,box-shadow .15s}
+.mytools.over,body.tool-dragging .mytools{background:rgba(240,198,74,.08);box-shadow:inset 0 0 0 1px rgba(240,198,74,.45)}
+body.tool-dragging .mytools.empty::after{content:'Drop here';font:600 11px Figtree,sans-serif;color:var(--gold);padding:0 10px}
+.mytool.sw i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 2px #2a2a33,0 0 0 3px rgba(255,255,255,.25);display:block}
+.mytool.sw{position:relative}
+.mytool.sw b{position:absolute;right:3px;bottom:2px;font:800 8px Figtree,sans-serif;color:#ddd}
+.mytool.fnt{width:auto;max-width:104px;padding:0 9px;font-size:12.5px;white-space:nowrap;overflow:hidden}
+.mytool.fnt span{overflow:hidden;text-overflow:ellipsis}
+.add-tool{opacity:.7}
+.add-tool:hover{opacity:1}
+[data-tool][draggable=true]{cursor:grab}
+.swpop{position:fixed;z-index:200;display:grid;grid-template-columns:repeat(7,24px);gap:7px;padding:10px;background:#18181d;border:1px solid #2c2c35;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.swpop button{width:24px;height:24px;border-radius:50%;border:none;padding:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);cursor:pointer}
+.swpop button.on{box-shadow:0 0 0 2px #18181d,0 0 0 4px var(--gold)}
+.swcustom{position:relative;width:24px;height:24px;border-radius:50%;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);display:grid;place-items:center;cursor:pointer}
+.swcustom input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.swcustom span{font:800 13px Figtree,sans-serif;color:#fff;text-shadow:0 1px 2px #000;pointer-events:none}
+.shelf{position:fixed;z-index:200;width:420px;max-height:70vh;overflow:auto;padding:12px;background:#18181d;border:1px solid #2c2c35;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.shelf-h{font:700 13px Figtree,sans-serif;color:#eee;margin-bottom:6px}
+.shelf-h span{display:block;font-weight:500;font-size:11.5px;color:#888;margin-top:2px}
+.shelf-g{font:700 10px Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6f6f7b;margin:10px 0 5px}
+.shelf-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.shelf-row button{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:8px;font:500 11.5px Figtree,sans-serif;text-align:left;justify-content:flex-start}
+.shelf-row button svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.shelf-row button .dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.shelf-row button b{font:800 12px Figtree,sans-serif;width:16px;flex:none}
+.shelf-row button.on{border-color:var(--gold)!important;color:#fff;background:rgba(240,198,74,.1)!important}
+.shelf-row button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shelf-foot{margin-top:10px;text-align:right}
+.shelf-foot button{padding:5px 12px;font-size:12px}
+/* text styles */
+.tstyles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 12px}
+.tstyle{padding:0!important;height:56px;border-radius:8px;background:#0c0c10 radial-gradient(circle at 50% 30%,#2a2420,#0c0c10)!important;overflow:hidden}
+.tstyle canvas{width:100%;height:100%;display:block}
+.tstyle.on{box-shadow:0 0 0 2px var(--gold)}
