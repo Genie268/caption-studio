@@ -619,3 +619,21 @@ body.entering .tl-pane, body.entering .timeline{animation:fromBottom .5s .1s eas
 .fontpop{overflow:hidden}
 .fontpop .fp-cats button{width:auto;display:inline-block}
 .fontpop .fp-add{display:block;text-align:center}
+/* caption panel: compact */
+.cap-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}
+.cap-top .grow,.cap-acts .grow{flex:1}
+.ib{width:32px;height:30px;padding:0!important;display:inline-grid;place-items:center;border-radius:7px}
+.ib svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib.sm{width:28px;height:26px}
+.ib.danger{color:var(--red)}
+#iText{min-height:52px;resize:vertical}
+.wchips.tight{gap:2px;align-items:center;margin:4px 0 12px}
+.wchips.tight .wchip{flex-direction:row;padding:5px 9px}
+.wgap{display:inline-flex;flex-direction:column;gap:0;margin:0 1px}
+.wgap button{background:none!important;border:none!important;padding:0 2px!important;font-size:11px;line-height:13px;color:#6d6d78;cursor:pointer;min-height:0}
+.wgap button:hover{color:var(--gold2)}
+.wgap .wbr.on{color:var(--gold)}
+.tline{display:grid;grid-template-columns:34px 28px 1fr 28px 28px;gap:5px;align-items:center;margin-bottom:6px;font-size:12px;color:var(--mu)}
+.tline > button{height:26px;padding:0!important}
+.tline .mono{text-align:center;color:var(--tx);font-size:12px}
+.cap-acts{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd2)}
