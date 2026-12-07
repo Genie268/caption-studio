@@ -678,3 +678,36 @@ body.tool-dragging .mytools.empty::after{content:'Drop here';font:600 11px Figtr
 .define-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tgroup:empty{display:none}
 .tgroup.bare{gap:0}
+.spin2{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.spin{display:flex;align-items:center;gap:8px;min-width:0}
+.spin>span{font-size:12px;color:var(--mut,#a8a8b3);cursor:ew-resize;user-select:none;white-space:nowrap}
+.spin.scrub>span{color:#fff}
+.spin input{width:100%;min-width:0;flex:1;height:28px;padding:0 6px;background:#1c1c22;border:1px solid #2e2e36;border-radius:6px;color:#fff;font:500 13px/1 inherit;text-align:center;-moz-appearance:textfield}
+.spin input::-webkit-inner-spin-button,.spin input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.spin input:focus{outline:none;border-color:#6d6dff}
+.spin i{display:flex;flex-direction:column;gap:1px;flex:none}
+.spin i button{width:18px;height:13px;padding:0;display:grid;place-items:center;background:#26262e;border:0;border-radius:3px;color:#cfcfd6;cursor:pointer}
+.spin i button:hover{background:#34343e;color:#fff}
+.spin i svg{width:8px;height:5px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.imp-row{grid-template-columns:1fr 1fr 1fr}
+.imp{padding:14px 6px}
+.hero-folder{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0 4px;padding:6px 10px;border:0;background:none;color:var(--mu);font-size:13px;cursor:pointer;border-radius:8px}
+.hero-folder:hover{color:var(--tx,#fff);background:rgba(255,255,255,.05)}
+.hero-folder svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.tl-tabs{display:flex;align-items:stretch;height:30px;background:#141418;border-bottom:1px solid #24242b;overflow-x:auto;scrollbar-width:none;flex:none}
+.tl-tabs::-webkit-scrollbar{display:none}
+.tl-tab{display:flex;align-items:center;gap:6px;padding:0 10px 0 14px;min-width:0;max-width:170px;color:#8d8d98;font-size:12px;cursor:pointer;border-right:1px solid #24242b;user-select:none;white-space:nowrap;position:relative}
+.tl-tab b{font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.tl-tab:hover{color:#d6d6de;background:#1a1a20}
+.tl-tab.on{color:#fff;background:#1f1f26}
+.tl-tab.on:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold2,#e8c26a)}
+.tl-x{font-style:normal;width:16px;height:16px;display:grid;place-items:center;border-radius:4px;opacity:0;font-size:14px;line-height:1}
+.tl-tab:hover .tl-x,.tl-tab.on .tl-x{opacity:.6}.tl-x:hover{opacity:1!important;background:#33333c}
+.tl-name{width:120px;height:20px;padding:0 4px;background:#0e0e12;border:1px solid #6d6dff;border-radius:4px;color:#fff;font-size:12px}
+.tl-add{flex:none;width:32px;display:grid;place-items:center;background:none;border:0;color:#8d8d98;cursor:pointer}
+.tl-add:hover{color:#fff;background:#1a1a20}
+.tl-add svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.tl-menu{position:fixed;z-index:9999;min-width:180px;padding:5px;background:#1d1d23;border:1px solid #2f2f38;border-radius:9px;box-shadow:0 12px 32px rgba(0,0,0,.5);display:flex;flex-direction:column}
+.tl-menu button{text-align:left;padding:8px 10px;background:none;border:0;border-radius:6px;color:#e6e6ec;font-size:13px;cursor:pointer}
+.tl-menu button:hover:not(:disabled){background:#2a2a33}
+.tl-menu button:disabled{opacity:.35;cursor:default}
