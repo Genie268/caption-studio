@@ -732,7 +732,7 @@ body.tool-dragging .mytools.empty::after{content:'Drop here';font:600 11px Figtr
 .crop-stage{display:flex;justify-content:center;align-items:center;background:#0b0b0e;border-radius:10px;padding:10px;margin-top:10px;min-height:200px}
 .crop-stage canvas{border-radius:4px;touch-action:none;cursor:move}
 .add-more{margin-top:16px;padding-top:12px;border-top:1px solid #26262d}
-.am-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.am-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
 .am-row button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;font-size:11.5px;background:#1b1b21;border:1px solid #2a2a32;border-radius:9px;color:#e6e6ec;cursor:pointer}
 .am-row button:hover{background:#24242c}
 .am-row svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -763,3 +763,10 @@ body.tool-dragging .mytools.empty::after{content:'Drop here';font:600 11px Figtr
 .gfield{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
 .gfield span{font-size:11px;color:var(--mu)}
 .icon-sw input[type=color]{width:26px;height:26px;border-radius:50%;padding:0;border:2px solid #333;cursor:pointer}
+.grad-ctl{display:block!important}
+.grad-row{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.grad-row input[type=color]{width:28px;height:26px;padding:0;border-radius:6px;border:1px solid #333}
+.grad-row select{width:44px}
+.grad-pre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.grad-pre button{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a32;cursor:pointer;padding:0}
+.grad-pre button:hover{border-color:#e8c26a}
