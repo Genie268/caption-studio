@@ -805,3 +805,4 @@ body.tool-dragging .mytools.empty::after{content:'Drop here';font:600 11px Figtr
 .find-list button.on{background:#2a2a33}
 .find-list b{font-weight:600;font-size:13.5px}.find-list span{font-size:12px;color:#8d8d98;white-space:nowrap}
 @media (max-width:1100px){.find-btn span,.find-btn kbd,.new-btn span{display:none}}
+#frame video{will-change:transform;transform-origin:0 0;backface-visibility:hidden}
