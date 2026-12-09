@@ -755,3 +755,11 @@ body.tool-dragging .mytools.empty::after{content:'Drop here';font:600 11px Figtr
 .ta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
 .ta-grid button{padding:8px 4px;font-size:12px;background:#1b1b21;border:1px solid #2a2a32;border-radius:9px;color:#e6e6ec;cursor:pointer}
 .ta-grid button.on{border-color:#e8c26a;background:#26241d;color:#fff}
+.tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tpl-grid button{display:flex;flex-direction:column;gap:6px;padding:6px;background:#1b1b21;border:1px solid #2a2a32;border-radius:11px;color:#e6e6ec;font-size:12px;font-weight:600;cursor:pointer;text-align:left;transition:transform .12s,border-color .12s}
+.tpl-grid button:hover{border-color:#e8c26a;transform:translateY(-1px)}
+.tpl-grid img{width:100%;aspect-ratio:240/136;border-radius:7px;display:block;background:#15171b}
+.tpl-grid span{padding:0 3px 2px}
+.gfield{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.gfield span{font-size:11px;color:var(--mu)}
+.icon-sw input[type=color]{width:26px;height:26px;border-radius:50%;padding:0;border:2px solid #333;cursor:pointer}
