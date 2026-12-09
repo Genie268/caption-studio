@@ -862,3 +862,6 @@ body.tool-dragging .mytools.empty::after{content:'Drop here';font:600 11px Figtr
 .qbpop{position:fixed;z-index:850;background:#18181d;border:1px solid #2c2c35;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.55);animation:qbin .14s ease-out}
 .qbpop .sfx-row{border:0;background:none}
 .qbpop .lbl{font-size:11px;color:#8d8d98;margin:10px 0 6px}
+.sfx-grid button i{font-style:normal;margin-left:6px;color:#777;padding:0 2px}
+.sfx-grid button i:hover{color:#ff6b6b}
+.sfx-grid .sfx-add{border-style:dashed;color:#f0c64a;background:none}
