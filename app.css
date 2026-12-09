@@ -741,3 +741,17 @@ body.tool-dragging .mytools.empty::after{content:'Drop here';font:600 11px Figtr
 .am-fold summary{cursor:pointer;padding:9px 0;font-size:12.5px;color:#cfcfd8;list-style:none;display:flex;justify-content:space-between}
 .am-fold summary::after{content:"+";color:#888}.am-fold[open] summary::after{content:"–"}
 .am-fold[open]{padding-bottom:10px}
+.tr-wash{position:absolute;inset:0;pointer-events:none;opacity:0}
+.tr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.tr-grid button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 4px;font-size:11px;background:#1b1b21;border:1px solid #2a2a32;border-radius:9px;color:#ddd;cursor:pointer}
+.tr-grid button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tr-grid button.on{border-color:#e8c26a;color:#fff;background:#26241d}
+.tr-sec{margin-top:14px;padding-top:12px;border-top:1px solid #26262d}
+.mark-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.mark-grid button{display:flex;align-items:center;gap:7px;padding:8px;font-size:11.5px;background:#1b1b21;border:1px solid #2a2a32;border-radius:9px;color:#e6e6ec;cursor:pointer;text-align:left}
+.mark-grid button:hover{background:#24242c}
+.mark-grid button.on{border-color:#e8c26a;background:#26241d}
+.mark-grid svg{width:20px;height:20px;flex:none;fill:none;stroke:#ff5a4f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.ta-grid button{padding:8px 4px;font-size:12px;background:#1b1b21;border:1px solid #2a2a32;border-radius:9px;color:#e6e6ec;cursor:pointer}
+.ta-grid button.on{border-color:#e8c26a;background:#26241d;color:#fff}
