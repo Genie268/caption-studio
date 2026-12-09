@@ -865,3 +865,10 @@ body.tool-dragging .mytools.empty::after{content:'Drop here';font:600 11px Figtr
 .sfx-grid button i{font-style:normal;margin-left:6px;color:#777;padding:0 2px}
 .sfx-grid button i:hover{color:#ff6b6b}
 .sfx-grid .sfx-add{border-style:dashed;color:#f0c64a;background:none}
+.card-tpls.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.card-tpls.thumbs button,.card-shelf button{display:flex;flex-direction:column;gap:4px;padding:4px 4px 6px;background:#1b1b21;border:1px solid #2a2a32;border-radius:10px;color:#cfcfd6;font-size:11px;cursor:pointer;height:auto}
+.card-tpls.thumbs button:hover,.card-shelf button:hover{border-color:#e8c26a}
+.card-tpls.thumbs button.on{border-color:#e8c26a;background:#24221b;color:#fff}
+.card-tpls.thumbs img,.card-shelf img{width:100%;aspect-ratio:16/10;border-radius:6px;background:#111;display:block;object-fit:cover}
+.card-shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.add-more .card-shelf{grid-template-columns:repeat(3,1fr)}
