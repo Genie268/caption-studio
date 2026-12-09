@@ -770,3 +770,38 @@ body.tool-dragging .mytools.empty::after{content:'Drop here';font:600 11px Figtr
 .grad-pre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .grad-pre button{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a32;cursor:pointer;padding:0}
 .grad-pre button:hover{border-color:#e8c26a}
+.find-btn,.new-btn{display:inline-flex;align-items:center;gap:7px;padding:0 10px;height:32px;border-radius:9px;background:#1b1b21;border:1px solid #2a2a32;color:#cfcfd8;font-size:12.5px;cursor:pointer;margin-right:8px;position:relative}
+.find-btn:hover,.new-btn:hover{background:#24242c;color:#fff}
+.find-btn svg,.new-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.new-btn svg{fill:#e8c26a;stroke:none}
+.find-btn kbd{font:600 10.5px Figtree,sans-serif;color:#8d8d98;background:#121216;border:1px solid #2a2a32;border-radius:5px;padding:2px 5px}
+.new-dot{display:none;position:static;margin-left:2px;width:9px;height:9px;border-radius:50%;background:#ff5a4f;box-shadow:0 0 0 0 rgba(255,90,79,.7);animation:newpulse 1.6s infinite}
+.new-btn.has-new .new-dot{display:block}
+@keyframes newpulse{0%{box-shadow:0 0 0 0 rgba(255,90,79,.6)}70%{box-shadow:0 0 0 9px rgba(255,90,79,0)}100%{box-shadow:0 0 0 0 rgba(255,90,79,0)}}
+.guide-dlg,.find-dlg{position:fixed;inset:0;z-index:9000;background:rgba(6,6,9,.55);display:flex;align-items:flex-start;justify-content:center;padding-top:9vh}
+.guide-box{width:min(720px,94vw);max-height:80vh;display:flex;flex-direction:column;background:#17171c;border:1px solid #2c2c35;border-radius:16px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.guide-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.guide-head>div{flex:1}.guide-head h3{margin:0 0 3px;font-size:18px}.guide-head p{margin:0;color:#9a9aa6;font-size:13px}
+.icon-x{background:none;border:0;color:#999;font-size:22px;cursor:pointer;line-height:1}
+.guide-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:auto;padding-right:2px}
+.guide-list button{text-align:left;padding:11px 12px;background:#1f1f26;border:1px solid #2a2a33;border-radius:11px;color:#eee;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.guide-list button:hover{border-color:#e8c26a;background:#24232a}
+.guide-list b{font-size:13.5px}.guide-list span{font-size:12px;color:#a2a2ad;line-height:1.4}
+.spot-wrap{position:fixed;inset:0;z-index:9500}
+.spot-hole{position:fixed;border-radius:10px;box-shadow:0 0 0 9999px rgba(4,4,8,.66);border:2px solid #e8c26a;pointer-events:none;animation:spotin .25s ease-out}
+.spot-dim{position:fixed;inset:0;background:rgba(4,4,8,.66)}
+@keyframes spotin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.spot-tip{position:fixed;width:min(340px,90vw);background:#fff;color:#141418;border-radius:13px;padding:14px 14px 12px;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:spotin .25s ease-out}
+.spot-tip b{font-size:15px}.spot-tip p{margin:6px 0 12px;font-size:13px;line-height:1.45;color:#3a3a44}
+.spot-btns{display:flex;gap:6px;align-items:center}
+.spot-btns button{background:#eeeef2;color:#141418;border:0;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+.spot-btns button.primary{background:#141418;color:#fff}
+.find-box{width:min(620px,94vw);background:#17171c;border:1px solid #2c2c35;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.find-in{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #26262e}
+.find-in svg{width:18px;height:18px;fill:none;stroke:#8d8d98;stroke-width:2;stroke-linecap:round}
+.find-in input{flex:1;background:none;border:0;color:#fff;font-size:15px;outline:none}
+.find-list{max-height:52vh;overflow:auto;padding:6px}
+.find-list button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:9px 11px;background:none;border:0;border-radius:8px;color:#e8e8ee;cursor:pointer}
+.find-list button.on{background:#2a2a33}
+.find-list b{font-weight:600;font-size:13.5px}.find-list span{font-size:12px;color:#8d8d98;white-space:nowrap}
+@media (max-width:1100px){.find-btn span,.find-btn kbd,.new-btn span{display:none}}
