@@ -16,6 +16,17 @@ for (const [name, w, it] of FONTS) {
     css += `@font-face{font-family:"${name}";font-style:${style};font-weight:${w};font-display:swap;src:url(${dst}) format("woff2")}\n`;
   }
 }
+
+// Helvetica-style font (TeX Gyre Heros, GUST font licence), shipped with the app
+fs.mkdirSync(`${out}/fonts`, { recursive: true });
+for (const [w, st, f] of [[400, 'normal', 'regular'], [700, 'normal', 'bold'], [400, 'italic', 'italic'], [700, 'italic', 'bolditalic']]) {
+  fs.copyFileSync(`static/fonts/heros-${f}.woff2`, `${out}/fonts/heros-${f}.woff2`); files.push(`fonts/heros-${f}.woff2`);
+  css += `@font-face{font-family:"Heros";font-style:${st};font-weight:${w};font-display:swap;src:url(fonts/heros-${f}.woff2) format("woff2")}\n`;
+}
+
+// sound library (SFX Kit, CC0): loaded on demand
+fs.mkdirSync(`${out}/sfx`, { recursive: true });
+for (const f of fs.readdirSync('static/sfx')) fs.copyFileSync(`static/sfx/${f}`, `${out}/sfx/${f}`);
 fs.writeFileSync(`${out}/fonts.css`, css);
 fs.mkdirSync(`${out}/vendor`, { recursive: true }); fs.mkdirSync(`${out}/models`, { recursive: true });
 fs.copyFileSync('node_modules/@vladmandic/face-api/dist/face-api.esm.js', `${out}/vendor/face-api.esm.js`);
