@@ -902,3 +902,22 @@ body.tool-dragging .mytools.empty::after{content:'Drop here';font:600 11px Figtr
 .kf-pre{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .kf-pre button{font-size:11.5px;padding:7px 4px}
 #menu{z-index:9500 !important}
+.align-row{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.align-row button{height:30px;display:grid;place-items:center;padding:0;background:#1b1b21;border:1px solid #2a2a32;border-radius:7px;color:#cfcfd6;cursor:pointer}
+.align-row button:hover{border-color:#e8c26a;color:#fff}
+.align-row svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#gridToggle.on{color:#f0c64a}
+.dots-sum{font:700 22px 'Permanent Marker',Inter,sans-serif;text-align:center;padding:10px 0 4px;color:#f0c64a}
+.dots-sum span{color:#888;margin:0 6px}.dots-sum b{color:#fff}
+.seg.wrap{flex-wrap:wrap}.seg.wrap button{flex:1 1 30%}
+.dots-shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dots-shelf button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;background:#1b1b21;border:1px solid #2a2a32;border-radius:9px;color:#cfcfd6;font-size:11px;cursor:pointer}
+.dots-shelf button:hover{border-color:#e8c26a}
+.dots-shelf svg{width:24px;height:24px;fill:#f0c64a;stroke:none}
+details.fold{border-top:1px solid #23232a;margin-top:6px}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 2px 7px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#a9a9b3;text-transform:none;user-select:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:'';width:6px;height:6px;border-right:1.6px solid #77777f;border-bottom:1.6px solid #77777f;transform:rotate(-45deg);transition:transform .15s;margin-right:4px}
+details.fold[open]>summary::before{transform:rotate(45deg)}
+details.fold>summary:hover{color:#fff}
+details.fold[open]{padding-bottom:6px}
