@@ -943,3 +943,5 @@ details.fold[open]{padding-bottom:6px}
 .mitem.add-tile svg{width:26px;height:26px;fill:none;stroke:#f0c64a;stroke-width:2.2;stroke-linecap:round}
 .nudge-row{display:flex;gap:6px;margin:8px 0}
 .nudge-row button{flex:1}
+.wave-lbl{font-size:10px;font-weight:700;margin-left:3px;color:#f0c64a}
+.wave-lbl:empty{display:none}
