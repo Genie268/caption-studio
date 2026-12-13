@@ -921,3 +921,10 @@ details.fold>summary::before{content:'';width:6px;height:6px;border-right:1.6px 
 details.fold[open]>summary::before{transform:rotate(45deg)}
 details.fold>summary:hover{color:#fff}
 details.fold[open]{padding-bottom:6px}
+.hero-alt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.hero-alt .hero-folder{display:flex;align-items:center;gap:12px;text-align:left;width:100%;margin:0;padding:14px 16px}
+.hero-alt .hero-folder svg{flex:none;width:22px;height:22px}
+.hero-alt .hero-folder span{display:flex;flex-direction:column;gap:2px}
+.hero-alt .hero-folder b{font-size:14px;color:#eee}
+.hero-alt .hero-folder i{font-style:normal;font-size:12px;color:#8d8d98}
+@media (max-width:700px){.hero-alt{grid-template-columns:1fr}}
