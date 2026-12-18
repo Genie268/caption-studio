@@ -945,3 +945,4 @@ details.fold[open]{padding-bottom:6px}
 .nudge-row button{flex:1}
 .wave-lbl{font-size:10px;font-weight:700;margin-left:3px;color:#f0c64a}
 .wave-lbl:empty{display:none}
+.frame #brDiffCv{pointer-events:none;mix-blend-mode:difference}
