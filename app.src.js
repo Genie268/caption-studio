@@ -10903,10 +10903,10 @@ async function Ul() {
   if (!t || !t.file || !o) return Ul();
   vn.busy = true;
   try {
-    let a = t.file, s = new Ro({ source: new Do(a), formats: Ho }), i = new sr(), r = new Ds({ format: new qs({ fastStart: "in-memory" }), target: i }), l = (o.W || 16) >= (o.H || 9), c = l ? { width: 960 } : { height: 960 }, d = await fu.init({ input: s, output: r, video: { ...c, codec: "avc", bitrate: 25e5, keyFrameInterval: 0.5, forceTranscode: true }, audio: { codec: "aac", bitrate: 128e3 }, showWarnings: false });
+    let a = t.file, s = new Ro({ source: new Do(a), formats: Ho }), i = new sr(), r = new Ds({ format: new qs({ fastStart: "in-memory" }), target: i }), l = (o.W || 16) >= (o.H || 9), mob = document.body.classList.contains("m"), PX = mob ? 720 : 960, c = l ? { width: PX } : { height: PX }, d = await fu.init({ input: s, output: r, video: { ...c, codec: "avc", bitrate: mob ? 15e5 : 25e5, keyFrameInterval: 0.5, forceTranscode: true, process: async (smp) => { while (n.media && !n.media.paused) await new Promise((z) => setTimeout(z, 250)); return smp; } }, audio: { codec: "aac", bitrate: 128e3 }, showWarnings: false });
     if (!d.isValid) throw new Error("cannot convert");
     let f = o.name || a.name;
-    d.onProgress = (p) => cu(`Making smooth playback for ${f}: ${Math.round(p * 100)}%`), await d.execute();
+    d.onProgress = (p) => cu(n.media && !n.media.paused ? `Smooth copy paused while you play (${Math.round(p * 100)}%)` : `Making smooth playback for ${f}: ${Math.round(p * 100)}%`), await d.execute();
     let u = new Blob([i.buffer], { type: "video/mp4" }), h = new File([u], Gl(a), { type: "video/mp4" });
     try {
       let p = await (await cp()).getFileHandle(Gl(a), { create: true }), m = await p.createWritable();
