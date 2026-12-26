@@ -10854,7 +10854,7 @@ function Tg(e) {
   }
   t.style.display = "block", t.style.height = g.h + "px", t.style.transform = `translate3d(${(g.el.offsetLeft + o - 7).toFixed(1)}px,${g.el.offsetTop}px,0)`;
 }
-var vn = { busy: false, queue: [], on: localStorage.getItem("gk:proxy") !== "off" }, Gl = (e) => `px-${(e.name || "clip").replace(/[^\w.-]+/g, "_")}-${e.size}.mp4`;
+var vn = { busy: false, queue: [], on: localStorage.getItem("gk:proxy") !== "off" }, Gl = (e) => `px2-${(e.name || "clip").replace(/[^\w.-]+/g, "_")}-${e.size}.mp4`;
 async function cp() {
   return (await navigator.storage.getDirectory()).getDirectoryHandle("proxies", { create: true });
 }
