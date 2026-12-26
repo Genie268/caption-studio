@@ -1049,3 +1049,10 @@ body.m.m-home .work{padding-bottom:0}
   body.m .home-main{padding:28px 22px 40px}
   body.m .hero-alt{grid-template-columns:1fr}
 }
+#textStyles,.am-fold[data-fold="styles"]{display:none!important}
+.capgen{margin:2px 0 12px}
+.capgen .primary{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;font-size:15px}
+.capgen .primary svg{width:18px;height:18px;fill:currentColor}
+.capgen.has{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:#141418}
+.capgen.has span{color:#a9a9b3;font-size:13px}.capgen.has b{color:#fff}
+.txq{margin:12px 0 4px;padding:12px;border:1px solid var(--bd);border-radius:10px;background:#141418}
