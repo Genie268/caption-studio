@@ -1133,3 +1133,21 @@ body.m.mtools .tl-bar #mTools{position:sticky;right:0;order:99;box-shadow:-12px 
 .hook-tpls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .hook-tpls button{height:46px;border-radius:10px;border:1px solid #2a2a33;background:#0f0f13;display:grid;place-items:center;padding:0 8px}
 .hook-tpls button span{background:var(--bg);color:var(--fg);padding:5px 10px;border-radius:6px;font-size:14px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.frame #capDiffCv{pointer-events:none;mix-blend-mode:difference}
+.wchip.gksel{outline:2px solid #f0c64a;outline-offset:1px}
+.wchip.gkstyled:not(.gksel){box-shadow:inset 0 -2px 0 #b8952f}
+.gkw-hint{display:flex;align-items:center;gap:10px;font-size:12px;color:#9a9aa5}
+.gkw-hint span{flex:1}
+.gkw-hint button,.gkw-head button{height:28px;padding:0 10px;border-radius:8px;background:#1b1b21;border:1px solid #2a2a33;color:#dcdce3;font-size:12px;white-space:nowrap}
+.gkw-hint button.on,.gkw-head button.on{border-color:#f0c64a;color:#f0c64a}
+.gkw-head{display:flex;align-items:center;gap:6px}
+.gkw-head b{flex:1;font-size:13px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gkw-tabs{display:flex;gap:4px;margin:10px 0 2px;padding:3px;background:#0b0b0e;border-radius:10px}
+.gkw-tabs button{flex:1;height:30px;border-radius:8px;background:none;border:0;color:#9a9aa5;font-size:12.5px;font-weight:600}
+.gkw-tabs button.on{background:#24242c;color:#fff}
+.gkw-link{display:block;margin:10px auto 0;background:none;border:0;color:#9a9aa5;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+details.cfold{margin:8px 0;border:1px solid var(--bd);border-radius:10px;padding:0 10px}
+details.cfold>summary{cursor:pointer;list-style:none;padding:10px 0;font-size:13px;color:#cfcfd6;display:flex;justify-content:space-between}
+details.cfold>summary::after{content:'+';color:#8a8a95}
+details.cfold[open]>summary::after{content:'\2212'}
+details.cfold>summary::-webkit-details-marker{display:none}
