@@ -990,7 +990,7 @@ body.m .top #fileChip{max-width:38vw}
 body.m .work{flex-direction:column;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 body.m .work>.center{flex:1 1 auto;width:100%;height:auto;min-height:0;order:0}
 body.m .work>.vsplit,body.m .work>.pswitch,body.m .hsplit,body.m .tl-tabs{display:none!important}
-body.m .transport #vzBar,body.m .transport #qbToggle,body.m .transport #rate,body.m #gridToggle{display:none!important}
+body.m .transport #vzBar,body.m .transport #rate,body.m #gridToggle{display:none!important}
 body.m .transport .times{font-size:13px}
 body.m .transport #playBtn{transform:scale(1.15)}
 body.m .tl-bar>*{display:none!important}
@@ -1083,3 +1083,18 @@ body.m #mTlGrip.act i{background:#f0c64a}
 body.m .timeline{height:var(--mtlh,178px)!important}
 @media (orientation:landscape){body.m .timeline{height:var(--mtlh,150px)!important}}
 @media (max-width:560px){body.m .timeline{height:var(--mtlh,150px)!important}}
+
+body.m .transport #qbToggle{width:38px;height:34px}
+/* caption bar */
+#mCapBar{display:none}
+body.m #mCapBar.show{display:flex;position:fixed;left:50%;transform:translateX(-50%);z-index:58;gap:2px;padding:5px;border-radius:14px;background:rgba(18,18,23,.96);border:1px solid #30303a;box-shadow:0 12px 36px rgba(0,0,0,.55);backdrop-filter:blur(8px);max-width:calc(100vw - 16px);overflow-x:auto}
+body.m #mCapBar button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px;padding:6px 6px 5px;border-radius:10px;background:none;border:0;color:#d8d8e0;font-size:11px;font-weight:600}
+body.m #mCapBar button:active{background:#24242c}
+body.m #mCapBar button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+body.m #mCapBar button.danger{color:#ff7a7a}
+/* side icons */
+body.m .m-railgrip{height:22px!important;border-radius:9px!important;background:rgba(14,14,18,.55)!important;color:#8a8a95!important;cursor:grab;touch-action:none}
+body.m .m-railgrip svg{width:16px!important;height:16px!important;fill:currentColor!important;stroke:none!important}
+body.m #mRail button.lift{transform:scale(1.12);box-shadow:0 10px 24px rgba(0,0,0,.5);background:#2a2a33;z-index:2}
+body.m #mRail.arrange button[data-m]:not(.lift){opacity:.75}
+body.m #mRail{touch-action:none}
