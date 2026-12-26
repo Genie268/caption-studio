@@ -993,14 +993,14 @@ body.m .work>.vsplit,body.m .work>.pswitch,body.m .hsplit,body.m .tl-tabs{displa
 body.m .transport #vzBar,body.m .transport #rate,body.m #gridToggle{display:none!important}
 body.m .transport .times{font-size:13px}
 body.m .transport #playBtn{transform:scale(1.15)}
-body.m .tl-bar>*{display:none!important}
-body.m .tl-bar{justify-content:center;gap:10px;height:46px}
-body.m .tl-bar .tgroup{display:flex!important;gap:10px}
-body.m .tl-bar .tgroup>*{display:none!important}
-body.m .tl-bar #tUndo,body.m .tl-bar #tRedo,body.m .tl-bar #splitBtn,body.m .tl-bar #delBtn{display:inline-flex!important;width:42px;height:38px;border-radius:10px;background:#18181d}
-body.m .tl-bar .zoom{display:flex!important;margin-left:0}
-body.m .tl-bar .zoom>*{display:none!important}
-body.m .tl-bar .zoom #zFit{display:inline-flex!important;width:42px;height:38px;border-radius:10px;background:#18181d}
+body.m:not(.mtools) .tl-bar>*{display:none!important}
+body.m:not(.mtools) .tl-bar{justify-content:center;gap:10px;height:46px}
+body.m:not(.mtools) .tl-bar .tgroup{display:flex!important;gap:10px}
+body.m:not(.mtools) .tl-bar .tgroup>*{display:none!important}
+body.m:not(.mtools) .tl-bar #tUndo,body.m:not(.mtools) .tl-bar #tRedo,body.m:not(.mtools) .tl-bar #splitBtn,body.m:not(.mtools) .tl-bar #delBtn{display:inline-flex!important;width:42px;height:38px;border-radius:10px;background:#18181d}
+body.m:not(.mtools) .tl-bar .zoom{display:flex!important;margin-left:0}
+body.m:not(.mtools) .tl-bar .zoom>*{display:none!important}
+body.m:not(.mtools) .tl-bar .zoom #zFit{display:inline-flex!important;width:42px;height:38px;border-radius:10px;background:#18181d}
 body.m .timeline{height:178px!important;min-height:0}
 body.m #mBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;height:calc(66px + env(safe-area-inset-bottom));padding:0 6px env(safe-area-inset-bottom);background:#0d0d10;border-top:1px solid #23232a;overflow-x:auto;scrollbar-width:none;justify-content:space-around}
 body.m #mBar::-webkit-scrollbar{display:none}
@@ -1098,3 +1098,12 @@ body.m .m-railgrip svg{width:16px!important;height:16px!important;fill:currentCo
 body.m #mRail button.lift{transform:scale(1.12);box-shadow:0 10px 24px rgba(0,0,0,.5);background:#2a2a33;z-index:2}
 body.m #mRail.arrange button[data-m]:not(.lift){opacity:.75}
 body.m #mRail{touch-action:none}
+
+#mTools{display:none}
+body.m .tl-bar #mTools{display:inline-flex!important;align-items:center;gap:5px;width:auto;height:38px;padding:0 12px;border-radius:10px;background:#18181d;font-size:12px;font-weight:600;color:#cfcfd6}
+body.m .tl-bar #mTools svg{width:18px;height:18px;fill:currentColor;stroke:none}
+body.m .tl-bar #mTools.on{background:#f0c64a;color:#17140a}
+body.m.mtools .tl-bar{overflow-x:auto;justify-content:flex-start;height:48px;scrollbar-width:none}
+body.m.mtools .tl-bar::-webkit-scrollbar{display:none}
+body.m.mtools .tl-bar .tbtn{min-width:38px;min-height:38px}
+body.m.mtools .tl-bar #mTools{position:sticky;right:0;order:99;box-shadow:-12px 0 16px #0d0d10}
