@@ -962,3 +962,17 @@ details.fold[open]{padding-bottom:6px}
 .stage.vz-grabbing,.stage.vz-grabbing *{cursor:grabbing!important}
 .stage.vz-on .frame{border-radius:0}
 .stage.vz-on .frame{cursor:default}
+/* tablets */
+#stage{touch-action:none}
+@media (max-width:1000px) and (orientation:portrait){
+  .work{flex-wrap:wrap;align-content:stretch}
+  .work>.center{order:0;flex:1 1 100%;width:100%;height:58%;min-height:0}
+  .work>.vsplit{display:none}
+  .work>.panel{order:1;flex:1 1 50%;width:50%!important;max-width:none;min-width:0;height:42%;border-top:1px solid var(--bd)}
+}
+@media (pointer:coarse){
+  .tbtn,.icon{min-width:34px;min-height:34px}
+  .vz-b{width:30px;height:30px}
+  #vzSl{width:110px}
+}
+@media (max-width:1000px){#vzSl,#vzOut,#vzIn{display:none}.vz{padding:2px}}
