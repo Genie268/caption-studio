@@ -1,3 +1,47 @@
+
+// ================= phones and tablets: keep a private copy of your media =================
+// Chrome on Android asks "Allow this site to view..." every time a saved file is reopened. On touch devices we keep
+// a copy of each video and sound you open inside the app's own storage, so reopening never asks again.
+(() => {
+  if (typeof FileSystemFileHandle === "undefined" || !navigator.storage || !navigator.storage.getDirectory) return;
+  const P = FileSystemFileHandle.prototype, oQ = P.queryPermission, oR = P.requestPermission, oG = P.getFile;
+  if (!oG || P.__gkLib) return; P.__gkLib = true;
+  const touch = () => document.body && document.body.classList.contains("m");
+  let dbp; const db = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open("gk-lib", 1); r.onupgradeneeded = () => r.result.createObjectStore("e", { keyPath: "id" }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = async (mode, f) => { const d = await db(); return new Promise((res, rej) => { const t = d.transaction("e", mode), st = t.objectStore("e"), q = f(st); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
+  const all = () => tx("readonly", (st) => st.getAll()).catch(() => []);
+  const dir = async () => (await navigator.storage.getDirectory()).getDirectoryHandle("library", { create: true });
+  async function find(h) { for (const e of await all()) { try { if (e.handle && await e.handle.isSameEntry(h)) return e; } catch {} } return null; }
+  async function copyOf(h) {
+    const e = await find(h); if (!e || !e.done) return null;
+    try { const f = await (await (await dir()).getFileHandle(e.opfs)).getFile(); if (f.size !== e.size) return null; e.used = Date.now(); tx("readwrite", (st) => st.put(e)).catch(() => {}); return new File([f], e.name, { type: e.type || f.type, lastModified: e.lastModified || f.lastModified }); } catch { return null; }
+  }
+  const busy = new Set();
+  async function add(h, file) {
+    if (!touch() || !file || file.size < 1 || file.size > 6e9 || !/^(video|audio)\//.test(file.type || "") && !/\.(mp4|mov|m4v|webm|mkv|mp3|wav|m4a|aac|flac|ogg|opus)$/i.test(file.name)) return;
+    const key = `${file.name}|${file.size}|${file.lastModified}`; if (busy.has(key)) return;
+    if (await find(h)) return; busy.add(key);
+    try {
+      try { navigator.storage.persist && await navigator.storage.persist(); } catch {}
+      const est = navigator.storage.estimate ? await navigator.storage.estimate() : null;
+      if (est && est.quota && est.usage + file.size > est.quota * 0.8) await evict(file.size, est);
+      const id = key, opfs = "m-" + Math.random().toString(36).slice(2) + "-" + file.name.replace(/[^\w.-]+/g, "_");
+      const fh = await (await dir()).getFileHandle(opfs, { create: true }), w = await fh.createWritable();
+      await file.stream().pipeTo(w);
+      await tx("readwrite", (st) => st.put({ id, handle: h, opfs, name: file.name, size: file.size, type: file.type, lastModified: file.lastModified, used: Date.now(), done: true }));
+    } catch (e) { console.warn("library copy", e); } finally { busy.delete(key); }
+  }
+  async function evict(need, est) {
+    const list = (await all()).sort((a, b) => (a.used || 0) - (b.used || 0)); let free = est.quota * 0.8 - est.usage;
+    for (const e of list) { if (free >= need) break; try { await (await dir()).removeEntry(e.opfs); } catch {} await tx("readwrite", (st) => st.delete(e.id)).catch(() => {}); free += e.size; }
+  }
+  P.queryPermission = async function (o) { const r = await oQ.call(this, o); if (r === "granted" || !touch()) return r; return (await copyOf(this)) ? "granted" : r; };
+  P.requestPermission = async function (o) { if (touch()) { const st = await oQ.call(this, o); if (st !== "granted" && await copyOf(this)) return "granted"; } return oR.call(this, o); };
+  P.getFile = async function () {
+    if (touch() && await oQ.call(this, { mode: "read" }) !== "granted") { const c = await copyOf(this); if (c) return c; }
+    const f = await oG.call(this); add(this, f); return f;
+  };
+})();
 var pp = (e) => Math.max(0, Math.min(1, e)), Wa = [["smooth", "Smooth", "Eases in, moves at one steady speed, eases out"], ["out", "Fast start", "Leaves quickly, settles gently"], ["in", "Slow start", "Builds up, ends fast"], ["snappy", "Snappy", "A quick snap and a long soft settle"], ["back", "Overshoot", "Goes a little past, then settles"], ["linear", "Steady", "The same speed the whole way"], ["hold", "Jump", "No motion: jumps to the next value"]];
 function hp(e) {
   let t = (o) => o * o * o - o * o * o * o / 2;
@@ -2962,7 +3006,8 @@ function Ao() {
   let s = po(), i = o, r = i / s;
   r > a && (r = a, i = r * s), ge.bw = i, ge.bh = r, ge.sw = e.width, ge.sh = e.height, i *= ge.z, r *= ge.z, Bg(i, r), Object.assign(Wo.style, { width: i + "px", height: r + "px", left: (e.width - i) / 2 + ge.px + "px", top: (e.height - r) / 2 + ge.py + "px" });
   const dprC = Math.min(window.devicePixelRatio || 1, document.body.classList.contains("m") ? 1.5 : 4);   // phones and tablets: lighter preview drawing, still sharp
-  let l = dprC * Math.min(1, 4096 / Math.max(i * dprC, r * dprC));
+  const capPx = document.body.classList.contains("m") ? 2560 : 4096;
+  let l = dprC * Math.min(1, capPx / Math.max(i * dprC, r * dprC));
   Ig(), J.width = Mo.width = tt.width = Math.round(i * l), J.height = Mo.height = tt.height = Math.round(r * l);
   {
     let c = b("#brDiffCv");
@@ -11316,5 +11361,33 @@ function pinchOn(el, onStart, onMove) {
       if (smooth) Ag();
       P(smooth ? "Smooth playback on. Export still uses your full-quality files." : "Full quality playback. If it lags on 4K, switch back to Smooth.", 2800);
     };
+  }
+}
+
+// ================= phones and tablets: stay alive, and come back where you were =================
+{
+  const body = document.body, touch = () => body.classList.contains("m");
+  // 1) when you switch to another app, let go of the heavy video memory so Android is less likely to close the page
+  const parked = new Map();
+  document.addEventListener("visibilitychange", () => {
+    if (!touch()) return;
+    if (document.hidden) {
+      try { n.media && n.media.pause(); } catch {}
+      for (const v of document.querySelectorAll("video")) { if (!v.src || parked.has(v)) continue; parked.set(v, { src: v.src, t: v.currentTime }); v.removeAttribute("src"); try { v.load(); } catch {} }
+    } else {
+      for (const [v, k] of parked) { v.src = k.src; v.addEventListener("loadedmetadata", () => { try { v.currentTime = k.t; } catch {} n.dirty = true; }, { once: true }); }
+      parked.clear(); setTimeout(() => { try { window.dispatchEvent(new Event("resize")); } catch {} n.dirty = true; }, 60);
+    }
+  });
+  // 2) if the page was closed while you were editing, open that project again when you come back
+  let unclean = false; try { unclean = localStorage.getItem("gk:editing") === "1"; } catch {}
+  const intro = b("#intro"), mark = () => { try { localStorage.setItem("gk:editing", intro && intro.classList.contains("hidden") ? "1" : "0"); } catch {} };
+  intro && new MutationObserver(mark).observe(intro, { attributes: true, attributeFilter: ["class"] });
+  if (unclean && touch()) {
+    let tries = 0; const go = setInterval(() => {
+      const card = document.querySelector("#intro:not(.hidden) .rcard");
+      if (card) { clearInterval(go); P("Picking up where you left off.", 2600); card.click(); }
+      else if (++tries > 30 || (intro && intro.classList.contains("hidden"))) clearInterval(go);
+    }, 200);
   }
 }
