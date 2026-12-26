@@ -21,6 +21,8 @@
     if (!touch() || !file || file.size < 1 || file.size > 6e9 || !/^(video|audio)\//.test(file.type || "") && !/\.(mp4|mov|m4v|webm|mkv|mp3|wav|m4a|aac|flac|ogg|opus)$/i.test(file.name)) return;
     const key = `${file.name}|${file.size}|${file.lastModified}`; if (busy.has(key)) return;
     if (await find(h)) return; busy.add(key);
+    // wait until the smooth copy is done, so the tablet is never doing two heavy jobs at once
+    while (typeof vn !== "undefined" && (vn.busy || vn.queue.length)) await new Promise((z) => setTimeout(z, 3000));
     try {
       try { navigator.storage.persist && await navigator.storage.persist(); } catch {}
       const est = navigator.storage.estimate ? await navigator.storage.estimate() : null;
@@ -2531,7 +2533,7 @@ async function* rr(e, t) {
     o.has(i) || o.set(i, []), o.get(i).push(s);
   });
   for (let [a, s] of o) {
-    let i = n.clips[a], r = ut(i);
+    let i = n.clips[a], r = (document.body.classList.contains("m") && n.files[i.id] && n.files[i.id].proxyFile) || ut(i);
     if (!r) {
       for (let h of s) yield { i: h, canvas: null };
       continue;
@@ -2543,6 +2545,7 @@ async function* rr(e, t) {
   }
 }
 async function tn() {
+  if (document.body.classList.contains("m") && !n.isAudio && vn.on && n.clips.some((c) => { const fe = n.files[c.id]; return fe && fe.file && !fe.proxyFile && !fe.proxyFailed && Fg(c, fe.file); })) { clearTimeout(tn._w); tn._w = setTimeout(tn, 2500); return; }
   if (!(n.isAudio || !n.file)) try {
     let e = Math.max(500, n.dur / 300), t = [];
     for (let s = 0; s < n.dur; s += e) t.push(s);
