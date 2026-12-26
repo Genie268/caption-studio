@@ -1073,3 +1073,13 @@ body.m #mRail button.on{background:#f0c64a;color:#17140a;border-color:#f0c64a}
 body.m #mRail .m-dot{display:none;position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#f0c64a}
 body.m #mRail button.live .m-dot{display:block}
 @media (max-height:700px){body.m #mRail button{width:38px;height:38px}body.m #mRail{gap:5px}}
+.m-rsz,#mTlGrip{display:none}
+body.m.mfloat .m-rsz{display:grid;place-items:center;position:absolute;right:2px;bottom:2px;width:30px;height:30px;color:#8a8a95;cursor:nwse-resize;touch-action:none;z-index:2}
+body.m.mfloat .m-rsz svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+body.m.mfloat .work>.panel{position:fixed}
+body.m #mTlGrip{display:flex;justify-content:center;align-items:center;width:100%;height:22px;flex-shrink:0;cursor:row-resize;touch-action:none;background:var(--p0);border:0;border-top:1px solid #23232a;padding:0}
+body.m #mTlGrip i{width:46px;height:5px;border-radius:5px;background:#3a3a44}
+body.m #mTlGrip.act i{background:#f0c64a}
+body.m .timeline{height:var(--mtlh,178px)!important}
+@media (orientation:landscape){body.m .timeline{height:var(--mtlh,150px)!important}}
+@media (max-width:560px){body.m .timeline{height:var(--mtlh,150px)!important}}
