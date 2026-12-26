@@ -1107,3 +1107,29 @@ body.m.mtools .tl-bar{overflow-x:auto;justify-content:flex-start;height:48px;scr
 body.m.mtools .tl-bar::-webkit-scrollbar{display:none}
 body.m.mtools .tl-bar .tbtn{min-width:38px;min-height:38px}
 body.m.mtools .tl-bar #mTools{position:sticky;right:0;order:99;box-shadow:-12px 0 16px #0d0d10}
+.frame #brFrontCv{pointer-events:none}
+.gkw{margin:10px 0 6px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:#121216}
+.gkw .lbl small{opacity:.55;font-weight:500;margin-left:6px}
+.gkw-pick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.gkw-pick button{padding:7px 11px;border-radius:9px;background:#1b1b21;border:1px solid #2a2a33;color:#dcdce3;font-size:13px}
+.gkw-pick button.on{background:#f0c64a;border-color:#f0c64a;color:#17140a}
+.gkw-pick button.styled:not(.on){border-color:#6b5a26}
+.gkw-sec{display:flex;align-items:center;gap:6px;margin-top:10px}
+.gkw-sec.wrap{flex-wrap:wrap}
+.gkw-sec>span{width:62px;flex-shrink:0;font-size:12px;color:#9a9aa5}
+.gkw-sec>button{height:30px;min-width:32px;padding:0 9px;border-radius:8px;background:#1b1b21;border:1px solid #2a2a33;color:#dcdce3;font-size:12px}
+.gkw-sec>button.on{border-color:#f0c64a;color:#f0c64a}
+.gkw-sec>button.wide{flex:1;height:34px}
+.gkw-sec>b{min-width:52px;text-align:center;font-size:12px;color:#fff}
+.gkw-sec input[type=range]{flex:1;accent-color:#f0c64a}
+.gkw-sec select{flex:1;height:30px;background:#1b1b21;border:1px solid #2a2a33;border-radius:8px;color:#dcdce3}
+.gkw .sw{width:26px;height:26px;min-width:26px;padding:0;border-radius:50%;border:2px solid #2a2a33;position:relative;overflow:hidden}
+.gkw .sw.on{border-color:#f0c64a;box-shadow:0 0 0 2px #17140a inset}
+.gkw .sw.pick{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);display:inline-block}
+.gkw .sw.pick input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.gkw .txt{background:none!important;border:0!important;color:#9a9aa5!important}
+#hookLook.wrap{flex-wrap:wrap}
+#hookLook.wrap button{flex:1 0 30%}
+.hook-tpls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hook-tpls button{height:46px;border-radius:10px;border:1px solid #2a2a33;background:#0f0f13;display:grid;place-items:center;padding:0 8px}
+.hook-tpls button span{background:var(--bg);color:var(--fg);padding:5px 10px;border-radius:6px;font-size:14px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 1px 6px rgba(0,0,0,.35)}
