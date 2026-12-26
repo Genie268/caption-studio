@@ -1041,3 +1041,11 @@ body.m #rightPanel .applyall-bar{display:none}
   body.m .tl-bar{height:42px}
 }
 @media (max-width:560px){body.m .top #ptypeChip{display:none}}
+body.m.m-home #mBar{display:none}
+body.m.m-home .work{padding-bottom:0}
+@media (max-width:1000px){
+  body.m .home-side{display:none}
+  body.m .overlay.home{grid-template-columns:1fr}
+  body.m .home-main{padding:28px 22px 40px}
+  body.m .hero-alt{grid-template-columns:1fr}
+}

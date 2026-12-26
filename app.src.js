@@ -11225,6 +11225,9 @@ function pinchOn(el, onStart, onMove) {
     body.classList.toggle("m", on); if (!on) sheet(null);
     setTimeout(() => { try { window.dispatchEvent(new Event("resize")); } catch {} }, 50);
   }
+  // the tool bar belongs to the editor only, not the home screen
+  const intro = b("#intro"); const syncEd = () => body.classList.toggle("m-home", !!intro && !intro.classList.contains("hidden"));
+  syncEd(); intro && new MutationObserver(syncEd).observe(intro, { attributes: true, attributeFilter: ["class"] });
   apply(); coarse.addEventListener("change", apply); narrow.addEventListener("change", apply);
   const sel = b("#layoutSel"); if (sel) { sel.value = pref(); sel.onchange = () => { try { localStorage.setItem("gk:layout", sel.value); } catch {} apply(); }; }
 }
