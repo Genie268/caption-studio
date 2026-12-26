@@ -11164,3 +11164,18 @@ function pinchOn(el, onStart, onMove) {
   pinchOn(stage, () => {}, (k, mx, my, dx, dy) => { const r = stage.getBoundingClientRect(); gs(ge.z * k, mx - r.left, my - r.top); du(dx, dy); });
   pinchOn(g.el, () => { g.drag = null; }, (k, mx, my, dx) => { const r = g.el.getBoundingClientRect(); Ou(g.ppm * k, mx - r.left); g.scroll -= dx / g.ppm; fo(); g.dirty = true; });
 }
+
+// ================= tablet upright: one panel at a time =================
+{
+  const sw = b("#pSwitch"), mq = matchMedia("(max-width:1000px) and (orientation:portrait)");
+  const hasSel = () => n.selSeg >= 0 || n.sel >= 0 || !!n.selBr || n.selMus || n.selAud || (n.brSel && n.brSel.size > 0) || (g.msel && ((g.msel.segs && g.msel.segs.size) || (g.msel.caps && g.msel.caps.size) || (g.msel.mics && g.msel.mics.size)));
+  const show = (v) => { document.body.dataset.pview = v; sw.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x.dataset.p === v)); const t = b("#inspTitle"), nm = b("#pswName"); if (nm) nm.textContent = hasSel() && t ? " · " + t.textContent.trim() : ""; };
+  sw.querySelectorAll("button").forEach((x) => x.onclick = () => show(x.dataset.p));
+  show("tools");
+  // pick something (on the timeline, the video, or by adding it) and its settings come up
+  let tap = 0; document.addEventListener("pointerdown", (e) => { if (!e.target.closest("#pSwitch")) tap = performance.now(); }, true);
+  const ins = b("#inspector");
+  if (ins) new MutationObserver(() => { if (!mq.matches) return; if (performance.now() - tap < 700 && hasSel() && document.body.dataset.pview !== "details") show("details"); else if (!hasSel() && document.body.dataset.pview === "details" && performance.now() - tap < 700) show("tools"); else { const nm = b("#pswName"), t = b("#inspTitle"); if (nm) nm.textContent = hasSel() && t ? " · " + t.textContent.trim() : ""; } }).observe(ins, { childList: true });
+  // a tab in the tools panel always brings the tools back
+  document.querySelectorAll("#leftPanel .itabs button").forEach((x) => x.addEventListener("click", () => mq.matches && show("tools")));
+}

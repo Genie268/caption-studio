@@ -966,9 +966,14 @@ details.fold[open]{padding-bottom:6px}
 #stage{touch-action:none}
 @media (max-width:1000px) and (orientation:portrait){
   .work{flex-wrap:wrap;align-content:stretch}
-  .work>.center{order:0;flex:1 1 100%;width:100%;height:58%;min-height:0}
+  .work>.center{order:0;flex:1 1 100%;width:100%;height:56%;min-height:0}
   .work>.vsplit{display:none}
-  .work>.panel{order:1;flex:1 1 50%;width:50%!important;max-width:none;min-width:0;height:42%;border-top:1px solid var(--bd)}
+  .work>.pswitch{order:1;flex:1 1 100%;display:flex;gap:6px;padding:8px 12px;background:var(--p1);border-top:1px solid var(--bd)}
+  .pswitch button{flex:1;height:38px;border-radius:10px;background:#16161b;border:1px solid #26262e;color:#a3a3ad;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
+  .pswitch button.on{background:#f0c64a;border-color:#f0c64a;color:#17140a}
+  .work>.panel{order:2;flex:1 1 100%;width:100%!important;max-width:none;min-width:0;height:calc(44% - 55px)}
+  body[data-pview="tools"] #rightPanel,body[data-pview="details"] #leftPanel{display:none}
+  #leftPanel .itabs{justify-content:space-around}
 }
 @media (pointer:coarse){
   .tbtn,.icon{min-width:34px;min-height:34px}
@@ -976,3 +981,4 @@ details.fold[open]{padding-bottom:6px}
   #vzSl{width:110px}
 }
 @media (max-width:1000px){#vzSl,#vzOut,#vzIn{display:none}.vz{padding:2px}}
+.pswitch{display:none}
