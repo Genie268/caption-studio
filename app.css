@@ -1056,3 +1056,20 @@ body.m.m-home .work{padding-bottom:0}
 .capgen.has{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:#141418}
 .capgen.has span{color:#a9a9b3;font-size:13px}.capgen.has b{color:#fff}
 .txq{margin:12px 0 4px;padding:12px;border:1px solid var(--bd);border-radius:10px;background:#141418}
+/* floating tool panels (phones and tablets) */
+.m-dock{display:none}
+body.m .m-dock{width:34px;height:34px;border-radius:50%;background:#1d1d23;border:0;display:grid;place-items:center;color:#cfcfd6;padding:0}
+body.m .m-dock svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+body.m.mfloat .work>.panel{right:auto;bottom:auto;height:auto;max-height:min(62vh,640px);border-radius:16px;border:1px solid #33333c;background:rgba(20,20,25,.97);backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.65);animation:mPop .18s ease both}
+body.m.mfloat .m-head{cursor:grab;touch-action:none;user-select:none}
+body.m.mfloat .m-grab{top:5px}
+@keyframes mPop{from{transform:scale(.96);opacity:0}}
+/* tool icons down the side of the video */
+#mRail{display:none}
+body.m #mRail{display:flex;flex-direction:column;gap:8px;position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:25}
+body.m #mRail button{width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(14,14,18,.72);backdrop-filter:blur(8px);color:#d4d4dc;display:grid;place-items:center;padding:0;position:relative}
+body.m #mRail button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.m #mRail button.on{background:#f0c64a;color:#17140a;border-color:#f0c64a}
+body.m #mRail .m-dot{display:none;position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#f0c64a}
+body.m #mRail button.live .m-dot{display:block}
+@media (max-height:700px){body.m #mRail button{width:38px;height:38px}body.m #mRail{gap:5px}}
